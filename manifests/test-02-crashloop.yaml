@@ -1,0 +1,20 @@
+# =============================================================================
+# TEST 2 — CrashLoopBackOff (Bad Entrypoint)
+# Alert:   KubePodCrashLooping
+# Trigger: Container command does not exist, exits immediately with code 127
+# Signal:  reason=CrashLoopBackOff, exit code 127 (vs 137 for OOM)
+# Cleanup: kubectl delete pod crashloop-test
+# =============================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crashloop-test
+  namespace: default
+  labels:
+    scenario: crashloop
+    test-id: "test-02"
+spec:
+  containers:
+  - name: bad-cmd
+    image: busybox
+    command: ["/nonexistent-binary"]

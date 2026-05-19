@@ -1,0 +1,39 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"HTTPProbe5xxError\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "HTTPProbe5xxError" },
+  "commonLabels": {
+    "alertname": "HTTPProbe5xxError",
+    "namespace": "default",
+    "service": "my-app-svc",
+    "ingress": "my-app-ingress",
+    "severity": "critical"
+  },
+  "commonAnnotations": {
+    "summary": "HTTP 502 Bad Gateway on service my-app-svc",
+    "description": "Blackbox probe returning HTTP 502 for http://my-app-svc.default.svc.cluster.local. Upstream backend is unreachable or not ready."
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HTTPProbe5xxError",
+        "namespace": "default",
+        "service": "my-app-svc",
+        "ingress": "my-app-ingress",
+        "status_code": "502",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "HTTP 502 Bad Gateway on service my-app-svc",
+        "description": "HTTP probe returning 502 Bad Gateway for http://my-app-svc.default.svc.cluster.local for more than 2 minutes. Upstream pod(s) behind the service are failing or no healthy endpoints exist.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubeserviceendpointsmissing"
+      },
+      "startsAt": "2026-04-29T11:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60012"
+    }
+  ]
+}

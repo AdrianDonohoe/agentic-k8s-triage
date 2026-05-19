@@ -1,0 +1,194 @@
+{
+  "mode": "lats_only",
+  "results": [
+    {
+      "run_id": "019e040b-f93c-7b53-9a73-850806f174e8",
+      "example_id": "ae843d31-598d-46fb-9eaf-85c9a76da44a",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='PVC_MountFailure'  expected='PVC_MountFailure'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_f3b0886d1b44.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The predicted diagnosis correctly identifies the missing StorageClass controller as the root cause, cites the exact provisioner name, explains the causal chain via ExternalProvisioning events, and includes evidence not present in the alert itself.  [accuracy=1.00  specificity=1.00  evidence=1.00  causality=1.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040c-1ef3-7e81-9bcd-730b7bb0171b",
+      "example_id": "555a187a-c592-407e-82e2-acba4f2f6728",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='KubeDaemonSetNotScheduled.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.375,
+          "comment": "The diagnosis correctly identifies anti-affinity rules as the cause but omits the replica count mismatch and specific label key (kubernetes.io/hostname) from the reference. It repeats the alert's error message without additional evidence and explains the cause but not the full causal chain involving replica count and node availability.  [accuracy=0.50  specificity=0.50  evidence=0.00  causality=0.50]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040c-5408-7d21-82ba-870d8681effa",
+      "example_id": "4d469b56-49c1-485f-abc0-7023671c3339",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 0.0,
+          "comment": "predicted=''  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_36ff63f8e5aa.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.0,
+          "comment": "No diagnosis produced"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040c-5566-70d2-9877-653406f45e83",
+      "example_id": "3f918f50-eb8a-43ed-875a-dab1c5c5963e",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='CreateContainerConfigError'  expected='CreateContainerConfigError'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_b11cfad6b15a.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The diagnosis correctly identifies the missing DB_PASSWORD key in the ConfigMap as the root cause, cites specific resource names (default/app-config) and error evidence (event message), and explains the causal chain from the missing key to the container failure.  [accuracy=1.00  specificity=1.00  evidence=1.00  causality=1.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040c-7cbe-7241-bbfc-b1271a05cb8f",
+      "example_id": "00f385c4-2372-41f9-bf4b-2f0753ccbb15",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='ServiceEndpointsMissing'  expected='ServiceEndpointsMissing'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_250aed28440f.md'  rank=0  top=[('Learned: Pending_Unschedulable \u2014 Pod replicas-mismatch-test-c5f489f74 in namespace default re', 'learned_36ff63f8e5aa.md'), ('Learned: CreateContainerConfigError \u2014 Pod config-test in namespace default failed to start with Cr', 'learned_b11cfad6b15a.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The predicted diagnosis correctly identifies the selector mismatch, cites specific resource names and labels, provides evidence beyond the alert, and explains the causal chain from selector typo to endpoint failure.  [accuracy=1.00  specificity=1.00  evidence=1.00  causality=1.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040c-a6bf-7152-857b-3d3307398b2f",
+      "example_id": "dc9dc75b-d61d-414c-a368-f77efe773a00",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='ImagePullBackOff'  expected='ImagePullBackOff'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='imagepullbackoff.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The predicted diagnosis correctly identifies the missing image tag as the root cause, includes specific pod names, error codes, and detailed error messages, provides evidence beyond the alert by citing the exact pod and error, and explains the causal chain from the image pull failure to the pod's failure state.  [accuracy=1.00  specificity=1.00  evidence=1.00  causality=1.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040c-d6e8-7792-8325-3c6bc699a66f",
+      "example_id": "6587cb19-2045-4b3c-9276-8cb34f4bcda1",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='pending-unschedulable.md'  rank=1  top=[('Learned: Pending_Unschedulable \u2014 Pod replicas-mismatch-test-c5f489f74 in namespace default re', 'learned_36ff63f8e5aa.md'), ('Learned: CreateContainerConfigError \u2014 Pod config-test in namespace default failed to start with Cr', 'learned_b11cfad6b15a.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.5,
+          "comment": "The predicted diagnosis correctly identifies resource insufficiency as the root cause but lacks specific resource values (99 CPU, 99Gi memory) from the reference. It includes node labels as evidence but misses the critical resource request details. The causal explanation is partially complete but lacks the specific threshold that triggers the scheduling failure.  [accuracy=0.50  specificity=0.50  evidence=0.50  causality=0.50]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040d-0169-7b72-bf09-512e71a3edea",
+      "example_id": "f331231c-dd03-4cc4-b880-bd2066412e82",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='CrashLoopBackOff'  expected='CrashLoopBackOff'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='crashloopbackoff.md'  rank=0  top=[('Learned: ImagePullBackOff \u2014 Pod rollout-test-5b47f5d688-h955z in namespace default faile', 'learned_afee797a1930.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The diagnosis correctly identifies the root cause (non-existent command), includes specific resource names (container/pod/namespace), provides exact error details (exit code 127), and explains the causal relationship between the missing binary and container failure.  [accuracy=1.00  specificity=1.00  evidence=1.00  causality=1.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040d-30e5-7253-85f6-8077650c66c6",
+      "example_id": "6f450ca8-3796-4427-afbd-a3c7eca3430c",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='OOMKilled'  expected='OOMKilled'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='oomkilled.md'  rank=0  top=[('Learned: Pending_Unschedulable \u2014 Pod pending-test in namespace default could not be scheduled', 'learned_36ff63f8e5aa.md'), ('Learned: ImagePullBackOff \u2014 Pod rollout-test-5b47f5d688-h955z in namespace default faile', 'learned_afee797a1930.md'), ('Learned: CreateContainerConfigError \u2014 Pod config-test in namespace default failed to start with Cr', 'learned_b11cfad6b15a.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.125,
+          "comment": "The diagnosis correctly identifies memory overuse as the root cause but lacks specific values (64Mi, 200MB, exit code 137) and fails to explain the causal chain from allocation to termination.  [accuracy=0.50  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    }
+  ]
+}

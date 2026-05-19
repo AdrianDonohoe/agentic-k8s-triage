@@ -1,0 +1,7 @@
+{
+  "alert": "KubePodNotReady",
+  "pod": "pending-test",
+  "namespace": "default",
+  "reason": "Unschedulable",
+  "message": "0/1 nodes are available: 1 Insufficient cpu, 1 Insufficient memory"
+}

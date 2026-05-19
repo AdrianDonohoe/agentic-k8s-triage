@@ -1,0 +1,7 @@
+{
+  "alert": "KubePodNotReady",
+  "pod": "config-test",
+  "namespace": "default",
+  "reason": "CreateContainerConfigError",
+  "message": "couldn't find key DB_PASSWORD in ConfigMap default/app-config"
+}

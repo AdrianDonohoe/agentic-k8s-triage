@@ -1,0 +1,36 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubeDaemonSetRolloutStuck\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubeDaemonSetRolloutStuck" },
+  "commonLabels": {
+    "alertname": "KubeDaemonSetRolloutStuck",
+    "namespace": "default",
+    "daemonset": "affinity-ds-test",
+    "severity": "warning"
+  },
+  "commonAnnotations": {
+    "summary": "DaemonSet rollout is stuck",
+    "description": "DaemonSet default/affinity-ds-test has not finished rolling out for more than 15 minutes."
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubeDaemonSetRolloutStuck",
+        "namespace": "default",
+        "daemonset": "affinity-ds-test",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "DaemonSet rollout is stuck",
+        "description": "DaemonSet default/affinity-ds-test has not finished rolling out for more than 15 minutes. 0 of 1 updated pods are available. New pod template requires nodeAffinity {node-role In [gpu-worker]} but 0 nodes satisfy this constraint.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubedaemonsetrolloutstuck"
+      },
+      "startsAt": "2026-04-29T10:40:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60009"
+    }
+  ]
+}

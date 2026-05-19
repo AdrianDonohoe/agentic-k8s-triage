@@ -1,0 +1,39 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubePodCrashLooping\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubePodCrashLooping" },
+  "commonLabels": {
+    "alertname": "KubePodCrashLooping",
+    "namespace": "default",
+    "pod": "oom-test",
+    "container": "oom-eater",
+    "severity": "critical"
+  },
+  "commonAnnotations": {
+    "summary": "Pod is crash looping",
+    "description": "Pod default/oom-test has been restarting 3 times in the last 15 minutes"
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubePodCrashLooping",
+        "namespace": "default",
+        "pod": "oom-test",
+        "container": "oom-eater",
+        "reason": "OOMKilled",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Pod is crash looping",
+        "description": "Pod default/oom-test (oom-eater) is restarting 3 times / 15 minutes. Exit code: 137.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubepodcrashlooping"
+      },
+      "startsAt": "2026-04-29T10:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60001"
+    }
+  ]
+}

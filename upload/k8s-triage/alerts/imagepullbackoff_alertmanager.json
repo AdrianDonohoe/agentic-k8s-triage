@@ -1,0 +1,36 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubeDeploymentRolloutStuck\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubeDeploymentRolloutStuck" },
+  "commonLabels": {
+    "alertname": "KubeDeploymentRolloutStuck",
+    "namespace": "default",
+    "deployment": "rollout-test",
+    "severity": "warning"
+  },
+  "commonAnnotations": {
+    "summary": "Deployment rollout is stuck",
+    "description": "Deployment default/rollout-test has not finished rolling out for more than 15 minutes"
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubeDeploymentRolloutStuck",
+        "namespace": "default",
+        "deployment": "rollout-test",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Deployment rollout is stuck",
+        "description": "Deployment default/rollout-test has 0/1 updated replicas available. New pods are in ImagePullBackOff for image nginx:this-tag-does-not-exist.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubedeploymentrolloutstuck"
+      },
+      "startsAt": "2026-04-29T10:15:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60004"
+    }
+  ]
+}

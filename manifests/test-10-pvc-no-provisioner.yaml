@@ -1,0 +1,58 @@
+# =============================================================================
+# TEST 10 — PVC Pending / No Provisioner (KubePersistentVolumeErrors)
+# Alert:   KubePersistentVolumeErrors
+# Trigger: PVC references a StorageClass whose provisioner has no active
+#          controller — volume never gets created, PVC stays Pending
+# Signal:  PVC STATUS=Pending, pod stuck Pending waiting for volume
+# Cleanup:
+#   kubectl delete pod pv-error-consumer
+#   kubectl delete pvc pvc-error-test
+#   kubectl delete storageclass broken-provisioner
+# =============================================================================
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: broken-provisioner
+  labels:
+    scenario: pv-provisioning-failed
+    test-id: "test-10"
+provisioner: example.com/nonexistent-provisioner
+volumeBindingMode: Immediate
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-error-test
+  namespace: default
+  labels:
+    scenario: pv-provisioning-failed
+    test-id: "test-10"
+spec:
+  storageClassName: broken-provisioner
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pv-error-consumer
+  namespace: default
+  labels:
+    scenario: pv-provisioning-failed
+    test-id: "test-10"
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25
+    volumeMounts:
+    - name: data
+      mountPath: /data
+  volumes:
+  - name: data
+    persistentVolumeClaim:
+      claimName: pvc-error-test

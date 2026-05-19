@@ -1,0 +1,33 @@
+# =============================================================================
+# TEST 4 — Deployment Rollout Stuck (Bad Image Tag)
+# Alert:   KubeDeploymentRolloutStuck
+# Trigger: Deployment updated to a non-existent image tag
+# Signal:  ImagePullBackOff, UP-TO-DATE=0, AVAILABLE=0
+# Note:    Applied in two steps — initial good deploy then bad image patch.
+#          This manifest creates the initial working deployment.
+#          After applying, run:
+#            kubectl set image deployment/rollout-test \
+#              nginx=nginx:this-tag-does-not-exist
+# Cleanup: kubectl delete deployment rollout-test
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rollout-test
+  namespace: default
+  labels:
+    scenario: bad-image-rollout
+    test-id: "test-04"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rollout-test
+  template:
+    metadata:
+      labels:
+        app: rollout-test
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.25

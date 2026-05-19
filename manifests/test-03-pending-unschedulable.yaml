@@ -1,0 +1,24 @@
+# =============================================================================
+# TEST 3 — Pending Pod (Unschedulable / Insufficient Resources)
+# Alert:   KubePodNotScheduled
+# Trigger: Pod requests more CPU and memory than any node can provide
+# Signal:  "0/1 nodes are available: 1 Insufficient cpu, 1 Insufficient memory"
+# Cleanup: kubectl delete pod pending-test
+# =============================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pending-test
+  namespace: default
+  labels:
+    scenario: unschedulable
+    test-id: "test-03"
+spec:
+  containers:
+  - name: resource-hog
+    image: busybox
+    command: ["sleep", "3600"]
+    resources:
+      requests:
+        cpu: "99"
+        memory: "99Gi"

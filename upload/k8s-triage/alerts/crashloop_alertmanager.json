@@ -1,0 +1,39 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubePodCrashLooping\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubePodCrashLooping" },
+  "commonLabels": {
+    "alertname": "KubePodCrashLooping",
+    "namespace": "default",
+    "pod": "crashloop-test",
+    "container": "bad-cmd",
+    "severity": "critical"
+  },
+  "commonAnnotations": {
+    "summary": "Pod is crash looping",
+    "description": "Pod default/crashloop-test has been restarting 5 times in the last 15 minutes"
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubePodCrashLooping",
+        "namespace": "default",
+        "pod": "crashloop-test",
+        "container": "bad-cmd",
+        "reason": "CrashLoopBackOff",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Pod is crash looping",
+        "description": "Pod default/crashloop-test (bad-cmd) is restarting 5 times / 15 minutes. Exit code: 127.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubepodcrashlooping"
+      },
+      "startsAt": "2026-04-29T10:05:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60002"
+    }
+  ]
+}

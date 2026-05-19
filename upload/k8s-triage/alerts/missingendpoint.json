@@ -1,0 +1,7 @@
+{
+  "alert": "KubeServiceEndpointsMissing",
+  "service": "broken-svc",
+  "namespace": "default",
+  "selector": {"app": "backend-typo"},
+  "endpoints": 0
+}

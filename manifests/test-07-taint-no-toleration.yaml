@@ -1,0 +1,28 @@
+# =============================================================================
+# TEST 7 — Taint / No Toleration (KubeContainerWaiting)
+# Alert:   KubeContainerWaiting
+# Trigger: Node carries a taint the pod has no toleration for
+# Signal:  Container stuck in Waiting/ContainerCreating indefinitely
+#
+# PRE-REQUISITE — run this BEFORE applying the pod manifest:
+#   kubectl taint nodes kind-control-plane workload=restricted:NoSchedule
+#
+# CLEANUP — run after test:
+#   kubectl delete pod taint-waiting-test
+#   kubectl taint nodes kind-control-plane workload=restricted:NoSchedule-
+# =============================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taint-waiting-test
+  namespace: default
+  labels:
+    scenario: taint-no-toleration
+    test-id: "test-07"
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25
+    ports:
+    - containerPort: 80
+  # No tolerations — will be blocked by workload=restricted:NoSchedule taint

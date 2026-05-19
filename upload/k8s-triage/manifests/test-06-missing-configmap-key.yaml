@@ -1,0 +1,38 @@
+# =============================================================================
+# TEST 6 — Missing ConfigMap Key (CreateContainerConfigError)
+# Alert:   KubePodNotReady
+# Trigger: Pod references a ConfigMap key that does not exist
+# Signal:  CreateContainerConfigError, "couldn't find key DB_PASSWORD"
+# Cleanup: kubectl delete pod config-test && kubectl delete configmap app-config
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: default
+  labels:
+    scenario: missing-config-key
+    test-id: "test-06"
+data:
+  DB_HOST: test_host       # DB_PASSWORD key is intentionally absent
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-test
+  namespace: default
+  labels:
+    scenario: missing-config-key
+    test-id: "test-06"
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sh", "-c", "echo $DB_PASSWORD; [ -n \"$DB_PASSWORD\" ] || exit 1"]
+    env:
+    - name: DB_PASSWORD
+      valueFrom:
+        configMapKeyRef:
+          name: app-config
+          key: DB_PASSWORD  # this key does not exist in app-config

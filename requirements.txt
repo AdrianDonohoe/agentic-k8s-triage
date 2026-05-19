@@ -1,0 +1,30 @@
+# Core agent framework
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-groq>=0.2.0
+langchain-openai>=0.2.0  # fallback
+
+# Observability & evaluation
+langsmith>=0.1.0
+
+# Memory
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# Kubernetes
+kubernetes>=31.0.0
+
+# Data / persistence
+pydantic>=2.0.0
+sqlalchemy>=2.0.0
+
+# Evaluation
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+rich>=13.0.0          # pretty terminal output
+
+# Utilities
+python-dotenv>=1.0.0
+tenacity>=8.0.0
+PyYAML>=6.0

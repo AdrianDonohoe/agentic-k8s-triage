@@ -1,0 +1,40 @@
+# =============================================================================
+# TEST 9 — Deployment Replicas Mismatch (Pod Anti-Affinity)
+# Alert:   KubeDeploymentReplicasMismatch
+# Trigger: 3 replicas requested but anti-affinity prevents >1 per node
+# Signal:  READY=1/3, 2 pods Pending with "didn't match pod anti-affinity rules"
+# Cleanup: kubectl delete deployment replicas-mismatch-test
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: replicas-mismatch-test
+  namespace: default
+  labels:
+    scenario: anti-affinity-mismatch
+    test-id: "test-09"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: replicas-mismatch-test
+  template:
+    metadata:
+      labels:
+        app: replicas-mismatch-test
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - replicas-mismatch-test
+            topologyKey: kubernetes.io/hostname   # max 1 pod per node
+      containers:
+      - name: app
+        image: nginx:1.25
+        ports:
+        - containerPort: 80

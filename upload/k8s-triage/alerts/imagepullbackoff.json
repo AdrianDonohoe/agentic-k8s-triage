@@ -1,0 +1,9 @@
+{
+  "alert": "KubeDeploymentReplicasMismatch",
+  "deployment": "rollout-test",
+  "namespace": "default",
+  "desired_replicas": 1,
+  "available_replicas": 0,
+  "reason": "ImagePullBackOff",
+  "image": "nginx:this-tag-does-not-exist"
+}

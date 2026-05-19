@@ -1,0 +1,8 @@
+{
+  "alert": "KubePodCrashLooping",
+  "pod": "crashloop-test",
+  "namespace": "default",
+  "reason": "CrashLoopBackOff",
+  "restarts": 5,
+  "exit_code": 127
+}

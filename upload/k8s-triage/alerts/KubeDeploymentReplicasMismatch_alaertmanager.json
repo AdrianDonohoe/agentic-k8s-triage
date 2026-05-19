@@ -1,0 +1,36 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubeDeploymentReplicasMismatch\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubeDeploymentReplicasMismatch" },
+  "commonLabels": {
+    "alertname": "KubeDeploymentReplicasMismatch",
+    "namespace": "default",
+    "deployment": "replicas-mismatch-test",
+    "severity": "warning"
+  },
+  "commonAnnotations": {
+    "summary": "Deployment has not matched the expected number of replicas.",
+    "description": "Deployment default/replicas-mismatch-test has not matched the expected number of replicas for longer than 15 minutes."
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubeDeploymentReplicasMismatch",
+        "namespace": "default",
+        "deployment": "replicas-mismatch-test",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Deployment has not matched the expected number of replicas.",
+        "description": "Deployment default/replicas-mismatch-test has not matched the expected number of replicas for longer than 15 minutes. Desired: 3, Available: 1. Pending pods cannot be scheduled due to podAntiAffinity requiredDuringSchedulingIgnoredDuringExecution on topologyKey kubernetes.io/hostname — only 1 node available in cluster.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubedeploymentreplicasmismatch"
+      },
+      "startsAt": "2026-04-29T10:45:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60010"
+    }
+  ]
+}

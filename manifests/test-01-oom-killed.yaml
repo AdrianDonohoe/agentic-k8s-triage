@@ -1,0 +1,24 @@
+# =============================================================================
+# TEST 1 — OOMKilled Pod
+# Alert:   KubePodCrashLooping
+# Trigger: Container exceeds memory limit, killed by kernel OOM killer
+# Signal:  reason=OOMKilled, exit code 137
+# Cleanup: kubectl delete pod oom-test
+# =============================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oom-test
+  namespace: default
+  labels:
+    scenario: oom
+    test-id: "test-01"
+spec:
+  containers:
+  - name: oom-eater
+    image: polinux/stress
+    command: ["stress"]
+    args: ["--vm", "1", "--vm-bytes", "200M", "--vm-hang", "0"]
+    resources:
+      limits:
+        memory: "64Mi"

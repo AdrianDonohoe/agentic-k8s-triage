@@ -1,0 +1,39 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubeContainerWaiting\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubeContainerWaiting" },
+  "commonLabels": {
+    "alertname": "KubeContainerWaiting",
+    "namespace": "default",
+    "pod": "taint-waiting-test",
+    "container": "app",
+    "severity": "warning"
+  },
+  "commonAnnotations": {
+    "summary": "Pod container waiting longer than 1 hour",
+    "description": "Pod default/taint-waiting-test container app has been in waiting state for longer than 1 hour."
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubeContainerWaiting",
+        "namespace": "default",
+        "pod": "taint-waiting-test",
+        "container": "app",
+        "reason": "ContainerCreating",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Pod container waiting longer than 1 hour",
+        "description": "Pod default/taint-waiting-test container app has been in waiting state for longer than 1 hour. Node taint {workload: restricted} has no matching toleration on the pod spec.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubecontainerwaiting"
+      },
+      "startsAt": "2026-04-29T10:35:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60008"
+    }
+  ]
+}

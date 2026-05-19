@@ -1,0 +1,8 @@
+{
+  "alert": "KubePodCrashLooping",
+  "pod": "oom-test",
+  "namespace": "default",
+  "reason": "OOMKilled",
+  "restarts": 3,
+  "exit_code": 137
+}

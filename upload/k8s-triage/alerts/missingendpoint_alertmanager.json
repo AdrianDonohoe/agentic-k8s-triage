@@ -1,0 +1,36 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"KubeServiceEndpointsMissing\"}",
+  "status": "firing",
+  "receiver": "sre-agent",
+  "groupLabels": { "alertname": "KubeServiceEndpointsMissing" },
+  "commonLabels": {
+    "alertname": "KubeServiceEndpointsMissing",
+    "namespace": "default",
+    "service": "broken-svc",
+    "severity": "critical"
+  },
+  "commonAnnotations": {
+    "summary": "Service has no endpoints",
+    "description": "Service default/broken-svc has no endpoints for more than 2 minutes"
+  },
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubeServiceEndpointsMissing",
+        "namespace": "default",
+        "service": "broken-svc",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Service has no endpoints",
+        "description": "Service default/broken-svc has no endpoints. Selector {app: backend-typo} matches 0 pods. Possible label mismatch.",
+        "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/kubernetes/kubeserviceendpointsmissing"
+      },
+      "startsAt": "2026-04-29T10:20:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "a1b2c3d4e5f60005"
+    }
+  ]
+}

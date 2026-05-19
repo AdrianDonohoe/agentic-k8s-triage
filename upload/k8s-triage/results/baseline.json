@@ -1,0 +1,194 @@
+{
+  "mode": "baseline",
+  "results": [
+    {
+      "run_id": "019e0409-9611-7b93-b4d9-a3ce73b4b26d",
+      "example_id": "ae843d31-598d-46fb-9eaf-85c9a76da44a",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='PVC_MountFailure'  expected='PVC_MountFailure'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_f3b0886d1b44.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.125,
+          "comment": "The diagnosis correctly identifies the symptom (PVC_MountFailure) but fails to address the root cause (missing provisioner controller) and lacks specificity, evidence, and causal explanation.  [accuracy=0.50  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e0409-b235-7f53-ac0c-f62b0f3b8cd3",
+      "example_id": "555a187a-c592-407e-82e2-acba4f2f6728",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='KubeDaemonSetNotScheduled.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.125,
+          "comment": "The predicted diagnosis correctly identifies the symptom (Pending_Unschedulable) but fails to mention the root cause (podAntiAffinity on kubernetes.io/hostname and insufficient nodes). It lacks specificity, evidence beyond the alert, and causal explanation.  [accuracy=0.50  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e0409-cfb2-7811-a022-03f42f6c92e1",
+      "example_id": "4d469b56-49c1-485f-abc0-7023671c3339",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_36ff63f8e5aa.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.375,
+          "comment": "The diagnosis correctly identifies the failure mode (Pending_Unschedulable) but lacks specific details about the nodeAffinity label and fails to explain the causal chain beyond the alert text.  [accuracy=1.00  specificity=0.50  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e0409-e540-7e81-adbc-2fa0482150f6",
+      "example_id": "3f918f50-eb8a-43ed-875a-dab1c5c5963e",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='CreateContainerConfigError'  expected='CreateContainerConfigError'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_b11cfad6b15a.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.25,
+          "comment": "The predicted diagnosis correctly identifies the failure mode (CreateContainerConfigError) but lacks specificity, evidence, and causality by omitting the ConfigMap name, missing key, and explanation of how the missing key causes the error.  [accuracy=1.00  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e0409-fd92-7182-97ea-7d71bfd86b17",
+      "example_id": "00f385c4-2372-41f9-bf4b-2f0753ccbb15",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='ServiceEndpointsMissing'  expected='ServiceEndpointsMissing'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='learned_250aed28440f.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.375,
+          "comment": "The predicted diagnosis correctly identifies the service name and general condition but lacks specificity about the selector mismatch and fails to explain the causal chain or provide evidence beyond the alert name.  [accuracy=1.00  specificity=0.50  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040a-194d-7802-b051-55593b2f15ba",
+      "example_id": "dc9dc75b-d61d-414c-a368-f77efe773a00",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='ImagePullBackOff'  expected='ImagePullBackOff'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='imagepullbackoff.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.5,
+          "comment": "The predicted diagnosis correctly identifies the failure mode (ImagePullBackOff) but lacks the specific image name and tag from the reference. It doesn't provide evidence beyond the alert or explain the causal chain between the missing image and the stuck deployment.  [accuracy=1.00  specificity=0.50  evidence=0.00  causality=0.50]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040a-2f10-7070-9fc8-2afcfc91eb80",
+      "example_id": "6587cb19-2045-4b3c-9276-8cb34f4bcda1",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='pending-unschedulable.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.25,
+          "comment": "The diagnosis correctly identifies the alert type and pod name but lacks specific resource values, evidence beyond the alert text, and a causal explanation for the unschedulable condition.  [accuracy=1.00  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040a-472d-7733-8284-9a73f1324f24",
+      "example_id": "f331231c-dd03-4cc4-b880-bd2066412e82",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='CrashLoopBackOff'  expected='CrashLoopBackOff'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='crashloopbackoff.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.125,
+          "comment": "The predicted diagnosis correctly identifies the symptom (CrashLoopBackOff) but fails to mention the root cause (missing entrypoint binary) or any specific details like exit code 127, the nonexistent path, or the busybox image. It repeats only the alert name without evidence or causal explanation.  [accuracy=0.50  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    },
+    {
+      "run_id": "019e040a-64b3-7cb0-9b1f-3c174a0feb2e",
+      "example_id": "6f450ca8-3796-4427-afbd-a3c7eca3430c",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='OOMKilled'  expected='OOMKilled'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.0,
+          "comment": "correct='oomkilled.md'  rank=0  top=[]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.25,
+          "comment": "The diagnosis correctly identifies the OOMKilled event but lacks specific resource names, numerical values, and causal explanation present in the reference.  [accuracy=1.00  specificity=0.00  evidence=0.00  causality=0.00]"
+        }
+      ]
+    }
+  ]
+}

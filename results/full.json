@@ -1,0 +1,194 @@
+{
+  "mode": "full",
+  "results": [
+    {
+      "run_id": "019de36d-1def-7761-9bc3-1dae8292111e",
+      "example_id": "ae843d31-598d-46fb-9eaf-85c9a76da44a",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 0.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='PVC_MountFailure'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='learned_f3b0886d1b44.md'  rank=1  top=[(\"Learned: PVC_MountFailure \u2014 The StorageClass 'broken-provisioner' is misconfigured with \", 'learned_f3b0886d1b44.md'), (\"Learned: Unknown \u2014 StorageClass 'broken-provisioner' is misconfigured with an i\", 'learned_88183b946cc5.md'), ('Pod Pending Unschedulable', 'pending-unschedulable.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The diagnosis correctly identifies the PVC and provisioner issue but omits the specific StorageClass name \"broken-provisioner\" from the reference, reducing specificity while maintaining actionable guidance."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36d-469c-7290-a77e-04fc786438e3",
+      "example_id": "555a187a-c592-407e-82e2-acba4f2f6728",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.5,
+          "comment": "correct='KubeDaemonSetNotScheduled.md'  rank=2  top=[('Kube DaemonSet MisScheduled', 'KubeDaemonSetMisScheduled.md'), ('Kube DaemonSet Not Scheduled', 'KubeDaemonSetNotScheduled.md'), ('Kube DaemonSet Rollout Stuck', 'KubeDaemonSetRolloutStuck.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The predicted diagnosis correctly identifies anti-affinity rules as the root cause and cites the specific error message, but lacks the reference's specificity about the \"kubernetes.io/hostname\" rule and replica count mismatch."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36d-66ab-7211-972e-476044383b46",
+      "example_id": "4d469b56-49c1-485f-abc0-7023671c3339",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='learned_36ff63f8e5aa.md'  rank=1  top=[('Learned: Pending_Unschedulable \u2014 The pod replicas-mismatch-test-c5f489f74-fzhth in the defaul', 'learned_36ff63f8e5aa.md'), ('Kube DaemonSet MisScheduled', 'KubeDaemonSetMisScheduled.md'), ('Kube DaemonSet Rollout Stuck', 'KubeDaemonSetRolloutStuck.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The predicted diagnosis correctly identifies the node affinity issue and missing labels as the root cause, but inaccurately specifies the label name compared to the reference's \"node-role=gpu-worker\". It provides concrete evidence (pod names, node name) and actionable guidance, though with a minor label name discrepancy."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36d-91d6-7072-adaa-8dff0a7fdfda",
+      "example_id": "3f918f50-eb8a-43ed-875a-dab1c5c5963e",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='CreateContainerConfigError'  expected='CreateContainerConfigError'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='learned_b11cfad6b15a.md'  rank=1  top=[('Learned: CreateContainerConfigError \u2014 The pod \"config-test\" in namespace \"default\" failed to start', 'learned_b11cfad6b15a.md'), ('Kube Create Container Config Error', 'KubeCreateContainerConfigError.md'), ('CrashLoopBackOff', 'crashloopbackoff.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The predicted diagnosis accurately identifies the missing DB_PASSWORD key in the ConfigMap, cites specific resources (pod, ConfigMap, namespace), and provides the exact error message, making it fully actionable for remediation."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36d-bd96-7861-acef-bb0eab7b6e80",
+      "example_id": "00f385c4-2372-41f9-bf4b-2f0753ccbb15",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='ServiceEndpointsMissing'  expected='ServiceEndpointsMissing'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='learned_250aed28440f.md'  rank=1  top=[(\"Learned: ServiceEndpointsMissing \u2014 The service 'broken-svc' in namespace 'default' has a select\", 'learned_250aed28440f.md'), ('Kube Pod Not Ready', 'KubePodNotReady.md'), ('Learned: Pending_Unschedulable \u2014 The pod replicas-mismatch-test-c5f489f74-fzhth in the defaul', 'learned_36ff63f8e5aa.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 1.0,
+          "comment": "The predicted diagnosis accurately identifies the selector mismatch, cites the specific service and pod names along with their labels, and provides sufficient detail to correct the issue."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36d-e031-74e3-afcd-3e3e91713c7e",
+      "example_id": "dc9dc75b-d61d-414c-a368-f77efe773a00",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='ImagePullBackOff'  expected='ImagePullBackOff'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='imagepullbackoff.md'  rank=1  top=[('Learned: ImagePullBackOff \u2014 The pod rollout-test-5b47f5d688-46d95 in namespace default i', 'learned_afee797a1930.md'), ('ImagePullBackOff', 'imagepullbackoff.md'), ('Kube Create Container Config Error', 'KubeCreateContainerConfigError.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The predicted diagnosis correctly identifies the missing image tag as the root cause and provides specific evidence like the pod name, error code, and status, though the reference is more concise."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36e-0bdc-77d1-b897-4ad16ed8f05b",
+      "example_id": "6587cb19-2045-4b3c-9276-8cb34f4bcda1",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='Pending_Unschedulable'  expected='Pending_Unschedulable'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 0.3333333333333333,
+          "comment": "correct='pending-unschedulable.md'  rank=3  top=[('Kube Pod Not Ready', 'KubePodNotReady.md'), ('Kube CPU Quota Overcommit', 'KubeCPUQuotaOvercommit.md'), ('Pod Pending Unschedulable', 'pending-unschedulable.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The predicted diagnosis correctly identifies CPU as a root cause (aligning with the user's hypothesis) but omits the memory constraint (99Gi) from the reference, reducing specificity and completeness."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36e-3e57-70e1-b181-3dcf79fcef6e",
+      "example_id": "f331231c-dd03-4cc4-b880-bd2066412e82",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='CrashLoopBackOff'  expected='CrashLoopBackOff'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='crashloopbackoff.md'  rank=1  top=[(\"Learned: CrashLoopBackOff \u2014 The container 'bad-cmd' in pod 'crashloop-test' is failing t\", 'learned_9457e58b926d.md'), ('CrashLoopBackOff', 'crashloopbackoff.md'), ('Learned: CreateContainerConfigError \u2014 The pod config-test in namespace default failed to start bec', 'learned_b11cfad6b15a.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The diagnosis correctly identifies the root cause (missing binary) and includes specific evidence from the OCI runtime error, but lacks the reference's mention of exit code 127 and the busybox image context."
+        }
+      ]
+    },
+    {
+      "run_id": "019de36e-5858-7580-bb4d-f5b5790a3e54",
+      "example_id": "6f450ca8-3796-4427-afbd-a3c7eca3430c",
+      "feedback": [
+        {
+          "key": "type_accuracy",
+          "score": 1.0,
+          "comment": "predicted='OOMKilled'  expected='OOMKilled'"
+        },
+        {
+          "key": "runbook_mrr",
+          "score": 1.0,
+          "comment": "correct='oomkilled.md'  rank=1  top=[('Learned: OOMKilled \u2014 The oom-eater container in pod oom-test exceeded its memory ', 'learned_df762ce00e70.md'), ('OOMKilled', 'oomkilled.md'), ('CrashLoopBackOff', 'crashloopbackoff.md')]"
+        },
+        {
+          "key": "diagnosis_quality",
+          "score": 0.75,
+          "comment": "The diagnosis correctly identifies the OOMKilled root cause and exit code 137, but lacks the specific memory limit (64Mi) and allocation amount (200MB) from the reference. It cites \"stress\" and memory usage, making it partially specific and actionable."
+        }
+      ]
+    }
+  ]
+}
